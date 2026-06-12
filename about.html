@@ -1,169 +1,325 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="../../docs-assets/ico/favicon.png">
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="关于邱杰（JayQiu）—— 10 年经验的 Android 工程师，技能栈、工作经历与个人故事。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-    <title>JAYQIU</title>
+  <title>About — JayQiu</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
 
+  <a href="#main" class="skip-link">跳到主要内容</a>
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/main.css" rel="stylesheet">
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
 
-    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
-  </head>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <body>
+  <main id="main">
 
-    <!-- Static navbar -->
-    <div class="navbar navbar-inverse navbar-static-top">
+    <!-- Page Header -->
+    <section class="page-header centered">
       <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html">JAYQIU的博客</a>
+        <div class="reveal">
+          <span class="badge">About</span>
+          <h1 class="page-title">关于我</h1>
+          <p class="page-subtitle">一名喜欢动漫、爱听周杰伦的 90 后 Android 工程师。在代码与设计之间，寻找平衡。</p>
         </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
+      </div>
+    </section>
+
+    <!-- Bio + Avatar -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="hero-grid reveal">
+          <div>
+            <span class="section-eyebrow">Profile</span>
+            <h2 class="section-title">Hi, 我是邱杰</h2>
+            <p>
+              男，90 后，2013 年毕业于<strong>四川交通职业技术学院</strong>计算机工程系。
+              热爱代码与设计，相信好的产品来自对细节的执着。
+            </p>
+            <p>
+              工作 10+ 年，参与并主导过多个百万级用户产品，
+              涵盖运营商、教育、体育社区、即时通讯等多个领域。
+              平时爱看动漫、听周杰伦的歌，也写一些技术博客记录成长。
+            </p>
+            <div class="row" style="margin-top:1.25rem">
+              <a class="btn btn-primary" href="contact.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                联系我
+              </a>
+              <a class="btn btn-outline" href="work.html">查看作品</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="text-center">
+              <img class="avatar avatar-lg" src="assets/img/user.png" alt="邱杰头像" style="margin:0 auto">
+              <h3 style="margin:1rem 0 .25rem">Jay Qiu</h3>
+              <p class="text-muted" style="margin:0;font-size:.9375rem">Senior Android Engineer</p>
+            </div>
+            <hr style="margin:0">
+            <dl style="margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.625rem 1.25rem;font-size:.9375rem">
+              <dt class="text-muted">位置</dt><dd>中国 · 成都</dd>
+              <dt class="text-muted">技能栈</dt><dd>Java · Kotlin · Android</dd>
+              <dt class="text-muted">兴趣</dt><dd>动漫 · 音乐 · 摄影</dd>
+              <dt class="text-muted">语言</dt><dd>中文 · English</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Skills</span>
+          <h2 class="section-title">技能 & 工具栈</h2>
+          <p class="section-desc" style="margin:0">围绕 Android 平台的完整工程能力，覆盖架构设计、性能优化、SDK 与跨端协作。</p>
+        </header>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem">
+          <div class="card reveal">
+            <div class="card-body">
+              <h3 class="card-title">语言 & 平台</h3>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">Java</span><span class="skill-value">90%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="90"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">Kotlin</span><span class="skill-value">85%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="85"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">Android SDK</span><span class="skill-value">92%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="92"></div></div>
+              </div>
+              <div class="skill-row" style="margin-bottom:0">
+                <div class="skill-head"><span class="skill-name">Jetpack Compose</span><span class="skill-value">75%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="75"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-body">
+              <h3 class="card-title">架构 & 工具</h3>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">MVVM / MVI 架构</span><span class="skill-value">88%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="88"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">Gradle & 模块化</span><span class="skill-value">82%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="82"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">性能优化 / 启动</span><span class="skill-value">80%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="80"></div></div>
+              </div>
+              <div class="skill-row" style="margin-bottom:0">
+                <div class="skill-head"><span class="skill-name">Git / CI · CD</span><span class="skill-value">78%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="78"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-body">
+              <h3 class="card-title">通讯 & 多端</h3>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">IM / WebSocket</span><span class="skill-value">85%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="85"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">RESTful · Retrofit</span><span class="skill-value">88%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="88"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-head"><span class="skill-name">SDK 设计与封装</span><span class="skill-value">82%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="82"></div></div>
+              </div>
+              <div class="skill-row" style="margin-bottom:0">
+                <div class="skill-head"><span class="skill-name">RxJava · 协程</span><span class="skill-value">78%</span></div>
+                <div class="progress"><div class="progress-bar" data-value="78"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="section" style="background:var(--bg-soft)">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Experience</span>
+          <h2 class="section-title">工作经历</h2>
+          <p class="section-desc" style="margin:0">从校园项目走到行业实践，每一段经历都是一次成长。</p>
+        </header>
+
+        <div class="timeline reveal" style="max-width: 44rem;">
+
+          <div class="timeline-item">
+            <div class="timeline-date">2015.11 — 2018.03</div>
+            <h3 class="timeline-title">成都唯赢信息技术有限公司</h3>
+            <p class="timeline-desc">主导多个移动端项目：爱羽客、爱乒客、爱钓客以及自研 IM SDK，覆盖从 UI 到协议层的完整能力。</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2014.02 — 2015.04</div>
+            <h3 class="timeline-title">四川昂阳教育科技有限公司</h3>
+            <p class="timeline-desc">负责昂阳宝 Android 客户端开发，连接家庭与校园的安全管理工具。</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2014.02 — 2015.04</div>
+            <h3 class="timeline-title">四川新东网信息技术有限公司</h3>
+            <p class="timeline-desc">参与电信流流顺项目，为四川电信用户打造专属流量监控应用。</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2013.06 — 2014.02</div>
+            <h3 class="timeline-title">成都分享科技有限公司</h3>
+            <p class="timeline-desc">参与阿斯顿马丁、西南财经大学等行业客户的移动端定制开发。</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2012.09 — 2013.06</div>
+            <h3 class="timeline-title">移动创新工作室 · 校园项目</h3>
+            <p class="timeline-desc">与团队合作完成 BookFly 项目设计、实现与校园推广，斩获全国软件大赛一等奖。</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Thinking -->
+    <section class="section">
+      <div class="container container-narrow">
+        <div class="reveal">
+          <span class="section-eyebrow">Thinking</span>
+          <h2 class="section-title">我的思考</h2>
+          <p>
+            写代码 10 年，我越来越相信：好的产品 = 扎实的工程 + 真诚的体验设计。
+            技术是手段，用户体验才是目的。每一个像素的对齐、每一次点击的回响，背后都是工程师对用户的尊重。
+          </p>
+          <p>
+            我喜欢在博客中沉淀自己的思考——从 Android 框架原理，到日常踩过的坑，
+            希望这些文字也能帮助到正在路上的你。
+          </p>
+          <div class="row" style="margin-top:1.5rem">
+            <a class="btn btn-primary" href="blog.html">阅读博客</a>
+            <a class="btn btn-ghost" href="work.html">看看我的作品 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="work.html">Work</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
       </div>
     </div>
-	
-	<!-- +++++ Welcome Section +++++ -->
-	<div id="ww">
-	    <div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2 centered">
-					<img src="assets/img/user.png" alt="Stanley">
-					<h1>Hi, 我是邱杰（JayQiu）!</h1>
-					<p>男，90后，2013年毕业于四川交通职业技术学院计算机工程系，到现在工作5年，爱看动漫，喜欢听杰伦的歌的一个Android程序员</p>
-				</div><!-- /col-lg-8 -->
-			</div><!-- /row -->
-	    </div> <!-- /container -->
-	</div><!-- /ww -->
-	
-	
-	<!-- +++++ Information Section +++++ -->
-		<div class="container pt">
-			<table width="100%" border="1" cellspacing="1" cellpadding="10" style="background-color:#ffffff"  align="center" >
-			<tr style="background-color:#f2f2f2">
-					<td width="10%" align="center"><strong >时间</strong></td>
-					<td width="20%" align="center"><strong >工作单位</strong></td>
-					<td width="20%" align="center"><strong >工作内容</strong></td>
-				</tr>
-				<tr >
-					<td width="10%" >2012.09-2013.06</td>
-					<td width="20%" >移动创新工作室</td>
-					<td width="20%" >与团队一起完成BookFly项目的设计、实现APP校园推广、并获取全国软件大赛一等奖</td>
-				</tr>
-				<tr>
-					<td width="10%" >2013.06-2014.02</td>
-					<td width="20%" >成都分享科技有限公司</td>
-					<td width="20%" >阿斯顿马丁、西南财经大学</td>
-				</tr>
-				<tr>
-					<td width="10%" >2014.02-2015.04</td>
-					<td width="20%" >四川新东网信息技术有限公司</td>
-					<td width="20%" >电信流流顺</td>
-				</tr>
-				<tr>
-					<td width="10%" >2014.02-2015.04</td>
-					<td width="20%" >四川昂阳教育科技有限公司</td>
-					<td width="20%" >昂阳宝</td>
-				</tr>
-				<tr>
-					<td width="10%" >2015.11-2018.03</td>
-					<td width="20%" >成都唯赢信息技术有限公司</td>
-					<td width="20%" >爱羽客、爱乒客、爱钓客、IM SDK</td>
-				</tr>
-			</table>
-		</div>
-		
-	<div class="container pt">
-		<div class="row mt">
-			<div class="col-lg-6">
-				<h4>THE THINKING</h4>
-				<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.</p>
-			</div><!-- /colg-lg-6 -->
-			
-			<div class="col-lg-6">
-				<h4>THE SKILLS</h4>
-				Java
-				<div class="progress">
-					<div class="progress-bar progress-bar-theme" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%;">
-						<span class="sr-only">60% Complete</span>
-					</div>
-				</div>
+  </footer>
 
-				Android
-				<div class="progress">
-					<div class="progress-bar progress-bar-theme" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;">
-						<span class="sr-only">80% Complete</span>
-					</div>
-				</div>
-			</div><!-- /col-lg-6 -->
-		</div><!-- /row -->
-	</div><!-- /container -->
-	
-	
-	<!-- +++++ Footer Section +++++ -->
-	
-	<div id="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-4">
-					<h4>My Bunker</h4>
-					<p>
-						Some Address 987,<br/>
-						+34 9054 5455, <br/>
-						Madrid, Spain.
-					</p>
-				</div><!-- /col-lg-4 -->
-				
-				<div class="col-lg-4">
-					<h4>My Links</h4>
-					<p>
-						<a href="#">Dribbble</a><br/>
-						<a href="#">Twitter</a><br/>
-						<a href="#">Facebook</a>
-					</p>
-				</div><!-- /col-lg-4 -->
-				
-				<div class="col-lg-4">
-					<h4>About Stanley</h4>
-					<p>This cute theme was created to showcase your work in a simple way. Use it wisely.</p>
-				</div><!-- /col-lg-4 -->
-			
-			</div>
-		
-		</div>
-	</div>
-	
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+  <script src="assets/js/site.js" defer></script>
+</body>
 </html>

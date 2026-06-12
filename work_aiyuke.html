@@ -1,127 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="../../docs-assets/ico/favicon.png">
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="爱羽客 —— 国内专业羽毛球社区 App，看球、学球、打球一站式服务。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-    <title>JAYQIU</title>
+  <title>爱羽客 · Work — JayQiu</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
 
+  <a href="#main" class="skip-link">跳到主要内容</a>
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/main.css" rel="stylesheet">
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
 
-    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-    <script src="assets/js/hover.zoom.js"></script>
-    <script src="assets/js/hover.zoom.conf.js"></script>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
-  </head>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <body>
+  <main id="main">
 
-    <!-- Static navbar -->
-    <div class="navbar navbar-inverse navbar-static-top">
+    <!-- Page Header -->
+    <section class="page-header">
       <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html">JAYQIU的博客</a>
+        <div class="reveal">
+          <a href="work.html" class="btn btn-ghost btn-sm" style="margin-bottom:1.25rem;padding-left:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回作品集
+          </a>
+          <div class="row gap-2" style="margin-bottom:1rem">
+            <span class="badge">体育社区</span>
+            <span class="chip">UGC</span>
+            <span class="chip">约球 / 资讯</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom:.5rem">爱羽客</h1>
+          <p class="page-subtitle" style="margin:0">羽毛球爱好者必备利器，国内专业的爱羽客羽毛球网官方 App，看球、学球、打球，统统搞定。</p>
         </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
+      </div>
+    </section>
+
+    <!-- Detail Content -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="detail">
+
+          <div class="reveal">
+            <img class="detail-cover" src="assets/img/portfolio/aiyuke_02.png" alt="爱羽客 主视觉">
+
+            <h2 class="section-title" style="font-size:1.5rem">项目简介</h2>
+            <p>
+              爱羽客是羽毛球爱好者必备的利器，由国内专业的爱羽客羽毛球网推出的官方 App。
+              覆盖从约球、看球、学球到论坛交流的完整使用场景。
+            </p>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">主要模块</h3>
+            <ul style="color:var(--text-soft);line-height:2;padding-left:1.25rem">
+              <li><strong>打球</strong>：全国上千家羽毛球俱乐部约球活动一键报名</li>
+              <li><strong>看球</strong>：爱羽客羽毛球网手机版，赛事直播与回放</li>
+              <li><strong>新闻</strong>：最新赛事、球星动态、教学技巧</li>
+              <li><strong>论坛</strong>：与全国羽毛球爱好者一起交流互动</li>
+            </ul>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">项目截图</h3>
+            <div class="detail-gallery">
+              <img src="assets/img/aiyuke/aiyuke_1001.jpg" alt="爱羽客 截图 1" loading="lazy">
+              <img src="assets/img/aiyuke/aiyuke_1002.jpg" alt="爱羽客 截图 2" loading="lazy">
+              <img src="assets/img/aiyuke/aiyuke_1003.jpg" alt="爱羽客 截图 3" loading="lazy">
+              <img src="assets/img/aiyuke/aiyuke_1004.jpg" alt="爱羽客 截图 4" loading="lazy">
+            </div>
+          </div>
+
+          <aside class="reveal">
+            <div class="info-card">
+              <h3 style="margin:0;font-size:1.125rem">项目信息</h3>
+              <dl>
+                <dt>客户</dt><dd>爱羽客</dd>
+                <dt>类型</dt><dd>体育社区 App</dd>
+                <dt>平台</dt><dd>Android</dd>
+                <dt>角色</dt><dd>Android 主导</dd>
+                <dt>年份</dt><dd>2016</dd>
+              </dl>
+              <a class="btn btn-primary" href="http://app.aiyuke.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                官网下载
+              </a>
+              <a class="btn btn-outline" href="contact.html">联系咨询</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="work.html">Work</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
       </div>
     </div>
-	
-	
-	<!-- +++++ Projects Section +++++ -->
-	
-	<div class="container pt">
-		<div class="row mt">
-			<div class="col-lg-6 col-lg-offset-3 centered">
-				<p align="center"><img class="img-responsive" src="assets/img/portfolio/aiyuke_02.png" alt=""></p>
-				<hr>
-				<a href="http://app.aiyuke.com/">官网下载地址</a>
-				<p align="left">羽毛球爱好者的必备利器，国内专业的爱羽客羽毛球网官方APP。看球、学球、打球统统搞定！</p>
-				<p align="left">【打球】</p>
-				<p align="left">全国上千家羽毛球俱乐部等你来报名参与打球活动</p>
-				<p align="left">【看球】</p>
-				<p align="left">爱羽客羽毛球网手机版</p>
-				<p align="left">【新闻】</p>
-				<p align="left">最新羽毛球赛事、球星、教学的新闻文章</p>
-				<p align="left">【论坛】</p>
-				<p align="left">与羽毛球爱好者一起交流沟通</p>
-				<p align="left">看球、学球、打球统统搞定！</p>
-			</div>
-		</div>
-		<div class="row mt centered">	
-			<div class="col-lg-8 col-lg-offset-2">
-				<p><img class="img-responsive" src="assets/img/aiyuke/aiyuke_1001.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/aiyuke/aiyuke_1002.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/aiyuke/aiyuke_1003.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/aiyuke/aiyuke_1004.jpg" alt=""></p>
-				<p><bt>Client: <a href="#">BlackTie.co</a></bt> - <bt>Type: <a href="#">Illustration</a></bt> - <bt>Date: <a href="#">January 2014</a></bt></p>
-			</div>
-		</div><!-- /row -->
-	</div><!-- /container -->
-	
-	
-	<!-- +++++ Footer Section +++++ -->
-	
-	<div id="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-4">
-					<h4>My Bunker</h4>
-					<p>
-						微信:jay__qiu<br/>
-						QQ：840845087, <br/>
-						中国.成都.
-					</p>
-				</div><!-- /col-lg-4 -->
+  </footer>
 
-				<div class="col-lg-4">
-					<h4>My Links</h4>
-					<p>
-						<a href="#">Dribbble</a><br/>
-						<a href="#">Twitter</a><br/>
-						<a href="#">Facebook</a>
-					</p>
-				</div><!-- /col-lg-4 -->
-
-				<div class="col-lg-4">
-					<h4>About Stanley</h4>
-					<p>This cute theme was created to showcase your work in a simple way. Use it wisely.More Templates </p>
-				</div>
-			
-			</div>
-		
-		</div>
-	</div>
-	
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+  <script src="assets/js/site.js" defer></script>
+</body>
 </html>

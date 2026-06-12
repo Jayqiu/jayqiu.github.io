@@ -1,889 +1,494 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="">
-	<meta name="author" content="">
-	<link rel="shortcut icon" href="../../docs-assets/ico/favicon.png">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="JayQiu 的技术博客 —— Android 框架、Java 基础、性能优化、跨端通讯等。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-	<title>JAYQIU的博客</title>
+  <title>Blog — JayQiu</title>
 
-	<!-- Bootstrap core CSS -->
-	<link href="assets/css/bootstrap.css" rel="stylesheet">
-
-
-	<!-- Custom styles for this template -->
-	<link href="assets/css/main.css" rel="stylesheet">
-
-	<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-
-	<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-	<!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <style>
+    .blog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: .875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: .625rem 1rem .625rem 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: .9375rem;
+      transition: border-color var(--t-fast) var(--ease),
+                  box-shadow var(--t-fast) var(--ease);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .375rem;
+    }
+    .filter-btn {
+      padding: .5rem .875rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      border-radius: var(--radius-full);
+      font-size: .8125rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background-color var(--t-fast) var(--ease),
+                  color var(--t-fast) var(--ease),
+                  border-color var(--t-fast) var(--ease);
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-foreground);
+      border-color: var(--accent);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+    .empty-state.show { display: block; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
 <body>
 
-	<!-- Static navbar -->
-	<div class="navbar navbar-inverse navbar-static-top">
-		<div class="container">
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-				</button>
-				<a class="navbar-brand" href="index.html">JAYQIU的博客</a>
-			</div>
-			<div class="navbar-collapse collapse">
-				<ul class="nav navbar-nav navbar-right">
-					<li>
-						<a href="work.html">Work</a>
-					</li>
-					<li>
-						<a href="about.html">About</a>
-					</li>
-					<li>
-						<a href="blog.html">Blog</a>
-					</li>
-					<li>
-						<a href="contact.html">Contact</a>
-					</li>
-				</ul>
-			</div>
-			<!--/.nav-collapse -->
-		</div>
-	</div>
+  <a href="#main" class="skip-link">跳到主要内容</a>
 
-	<!-- +++++ Posts Lists +++++ -->
-	<!-- +++++ First Post +++++ -->
-<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2025-05-09 22:30:20</bd>
-					</p>
-					<h4>Android WindowManager</h4>
-					<p> Android WindowManager 详解
-					<p>
-						<a href="blog/2025/AndroidWindowManager">详情...</a>
-					</p>
-				</div>
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	</div>
-	<!-- /white -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2019-07-19 09:19:11</bd>
-					</p>
-					<h4>OpenCV的Rect矩形类用法</h4>
-					<p>OpenCV的Rect矩形类用法</p>
-					<p>
-						<a href="blog/2019/07/OpenCv_Rect">详情...</a>
-					</p>
-				</div>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-05-09 10:48:50</bd>
-					</p>
-					<h4>2018 Google I/O 大会汇总</h4>
-					<p> 2018年Google I/O 开发者大会在山景城的Shoreline Amphitheatre（圆形剧场）如期在北京时间5月9日凌晨1点举办，我没有直接的观看直播,在今天一早就看最新的消息并整理
-					<p>
-						<a href="blog/2018/05/blog_05_09_google_io">详情...</a>
-					</p>
-				</div>
+  <main id="main">
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-		<!-- /white -->
-		<div id="white">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-8 col-lg-offset-2">
-						<p>
-							<img src="assets/img/user.png" width="50px" height="50px">
-							<ba>Jay Qiu</ba>
-						</p>
-						<p>
-							<bd>2018-05-08 14:19:11</bd>
-						</p>
-						<h4>Android ConstraintLayout </h4>
-						<p>在2016年的Google I/O大会上 , Google 发布了Android Studio 2.2预览版，同时也发布了Android 新的布局方案 ConstraintLayout ， 但是最近的一年也没有大规模的使用。</p>
-						<p>
-							<a href="blog/2018/05/blog_05_08_ConstraintLayout">详情...</a>
-						</p>
-					</div>
-	
-				</div>
-				<!-- /row -->
-			</div>
-			<!-- /container -->
-		</div>
-		<!-- /white -->
-	
-		<div id="grey">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-8 col-lg-offset-2">
-						<p>
-							<img src="assets/img/user.png" width="50px" height="50px">
-							<ba>Jay Qiu</ba>
-						</p>
-						<p>
-							<bd>2018-05-07 15:48:50</bd>
-						</p>
-						<h4>BottomNavigationView 底部导航栏</h4>
-						<p> ndroid Support Library 25.0.0 版本中，新增加了一个API –> BottomNavigationView – 底部导航视图</p>
-						<p>
-							<a href="blog/2018/05/blog_05_07_BottomNavigationView">详情...</a>
-						</p>
-					</div>
-	
-				</div>
-				<!-- /row -->
-			</div>
-			<!-- /container -->
-		</div>
-	<!-- /white -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-27 16:49:11</bd>
-					</p>
-					<h4> ObjectBox Android上速度最快的数据库操作库</h4>
-					<p>ObjectBox 就是GreenRobot 推出的移动端数据库架构。号称胜过测试过的所有嵌入式数据库没有 rows、columns 和 SQL，完全从0开始的对象（没有ORM，没有SQLite）</p>
-					<p>
-						<a href="blog/2018/04/blog_04_19_11_ObjectBox">详情...</a>
-					</p>
-				</div>
+    <!-- Page Header -->
+    <section class="page-header centered">
+      <div class="container">
+        <div class="reveal">
+          <span class="badge">Blog</span>
+          <h1 class="page-title">技术博客</h1>
+          <p class="page-subtitle">沉淀 Android、Java、跨端通讯与日常开发的思考与笔记。</p>
+        </div>
+      </div>
+    </section>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+    <section class="section-tight">
+      <div class="container">
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-26 09:48:50</bd>
-					</p>
-					<h4>Android 5.0  VectorDrawable(矢量图)</h4>
-					<p> 在 Android 5.0（API Level 21）中，Android 开始支持矢量图 VectorDrawable, VectorDrawable 的特点就是它不会因为图像的缩放而失真。</p>
-					<p>
-						<a href="blog/2018/04/blog_04_26_09_VectorDrawable">详情...</a>
-					</p>
-				</div>
+        <div class="blog-toolbar reveal">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="blog-search" class="search-input" type="search" placeholder="搜索文章…" aria-label="搜索文章">
+          </div>
+          <div class="filter-bar" data-filter-group>
+            <button type="button" class="filter-btn active" data-filter="all">全部</button>
+            <button type="button" class="filter-btn" data-filter="android">Android</button>
+            <button type="button" class="filter-btn" data-filter="java">Java</button>
+            <button type="button" class="filter-btn" data-filter="jetpack">Jetpack</button>
+            <button type="button" class="filter-btn" data-filter="rxjava">RxJava</button>
+            <button type="button" class="filter-btn" data-filter="network">Network</button>
+          </div>
+        </div>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+        <div class="blog-grid reveal" data-filter-target id="blog-list">
 
-	<!-- /white -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-18 09:14:11</bd>
-					</p>
-					<h4> Android Lifecycle</h4>
-					<p>Lifecycle组件包括LifecycleOwner、LifecycleObserver。为什么需要Lifecycle组件？</p>
-					<p>
-						<a href="blog/2018/04/blog_04_18_09_Android_Lifecycle">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2025/AndroidWindowManager.md&title=Android%20WindowManager&date=2025-05-09&tag=Android" data-tags="android" data-search="android windowmanager 窗口管理">
+            <div class="blog-meta"><span>2025-05-09</span><span class="dot"></span><span>Android</span></div>
+            <h3 class="blog-title">Android WindowManager</h3>
+            <p class="blog-excerpt">深入剖析 Android WindowManager 的工作原理、窗口层级与 Token 机制，以及日常使用中的常见坑。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
-	<!-- /grey -->
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-17 09:12:50</bd>
-					</p>
-					<h4>Android Room 理解 </h4>
-					<p> Android 2017 IO大会推出了官方数据库框架：Room。Room其实就只是对原生的SQLite API进行了一层封装。</p>
-					<p>
-						<a href="blog/2018/04/blog_04_17_09_Android_Room">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2019/07/OpenCv_Rect.md&title=OpenCV%20%E7%9A%84%20Rect%20%E7%9F%A9%E5%BD%A2%E7%B1%BB%E7%94%A8%E6%B3%95&date=2019-07-19&tag=OpenCV" data-tags="android" data-search="opencv rect 矩形">
+            <div class="blog-meta"><span>2019-07-19</span><span class="dot"></span><span>OpenCV</span></div>
+            <h3 class="blog-title">OpenCV 的 Rect 矩形类用法</h3>
+            <p class="blog-excerpt">详解 OpenCV Rect 矩形类的常见用法，包含坐标、面积计算与图像 ROI 操作。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-11:14:11</bd>
-					</p>
-					<h4> Android 各个版本的异同（持续更新） </h4>
-					<p> 在Android开发中,对应的有不同的版本，而且每个版本就会更新不同的功能和设定...</p>
-					<p>
-						<a href="blog/2018/04/blog_04_11_10">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/05/blog_05_09_google_io.md&title=2018%20Google%20I/O%20%E5%A4%A7%E4%BC%9A%E6%B1%87%E6%80%BB&date=2018-05-09&tag=Google%20I/O" data-tags="android" data-search="google io 大会 2018">
+            <div class="blog-meta"><span>2018-05-09</span><span class="dot"></span><span>Google I/O</span></div>
+            <h3 class="blog-title">2018 Google I/O 大会汇总</h3>
+            <p class="blog-excerpt">回顾 2018 Google I/O 开发者大会的关键发布与方向，Android、Flutter、ML Kit 等亮点整理。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-09:12:50</bd>
-					</p>
-					<h4>Android TileService </h4>
-					<p>TileService Android N 7.0 （API 24）新功能 - 添加快速设定</p>
-					<p>在Android N version 其中一个功能，就是允许三方app可以添加自己的快速设定，到系统的下拉设定中，方便用户快速打开关闭某些功能.</p>
-					<p>
-						<a href="blog/2018/04/blog_04_09_12">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/05/blog_05_08_ConstraintLayout.md&title=Android%20ConstraintLayout&date=2018-05-08&tag=Layout" data-tags="android jetpack" data-search="constraintlayout 约束布局">
+            <div class="blog-meta"><span>2018-05-08</span><span class="dot"></span><span>Layout</span></div>
+            <h3 class="blog-title">Android ConstraintLayout</h3>
+            <p class="blog-excerpt">2016 Google I/O 推出的 ConstraintLayout 是 Android 新一代布局方案，本文系统梳理其使用方式。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+          <a class="blog-card" href="post.html?p=blog/2018/05/blog_05_07_BottomNavigationView.md&title=BottomNavigationView%20%E5%BA%95%E9%83%A8%E5%AF%BC%E8%88%AA%E6%A0%8F&date=2018-05-07&tag=Component" data-tags="android jetpack" data-search="bottomnavigationview 底部导航">
+            <div class="blog-meta"><span>2018-05-07</span><span class="dot"></span><span>Component</span></div>
+            <h3 class="blog-title">BottomNavigationView 底部导航栏</h3>
+            <p class="blog-excerpt">Support Library 25.0.0 引入的 BottomNavigationView，配合 Fragment 实现底部 Tab 导航。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_19_11_ObjectBox.md&title=ObjectBox%EF%BC%9AAndroid%20%E4%B8%8A%E9%80%9F%E5%BA%A6%E6%9C%80%E5%BF%AB%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93&date=2018-04-27&tag=Database" data-tags="android" data-search="objectbox 数据库">
+            <div class="blog-meta"><span>2018-04-27</span><span class="dot"></span><span>Database</span></div>
+            <h3 class="blog-title">ObjectBox：Android 上速度最快的数据库</h3>
+            <p class="blog-excerpt">GreenRobot 推出的移动端对象数据库，号称胜过所有测试过的嵌入式数据库。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-04-03:09:50</bd>
-					</p>
-					<h4>Java 算法集合</h4>
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_26_09_VectorDrawable.md&title=Android%205.0%20VectorDrawable%20%E7%9F%A2%E9%87%8F%E5%9B%BE&date=2018-04-26&tag=UI" data-tags="android" data-search="vectordrawable 矢量图">
+            <div class="blog-meta"><span>2018-04-26</span><span class="dot"></span><span>UI</span></div>
+            <h3 class="blog-title">Android 5.0 VectorDrawable 矢量图</h3>
+            <p class="blog-excerpt">Android 5.0 引入的矢量图能力，让图像缩放不再失真。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-					<p> 算法是一门古老且庞大的学科，随着历史的发展，演化出多种多样的算法。按照不同的应用和特性，算法可以分为不同的类别。</p>
-					<p>
-						<a href="blog/2018/04/blog_04_03_09">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_18_09_Android_Lifecycle.md&title=Android%20Lifecycle&date=2018-04-18&tag=Jetpack" data-tags="android jetpack" data-search="lifecycle 生命周期">
+            <div class="blog-meta"><span>2018-04-18</span><span class="dot"></span><span>Jetpack</span></div>
+            <h3 class="blog-title">Android Lifecycle</h3>
+            <p class="blog-excerpt">Lifecycle 组件由 LifecycleOwner 与 LifecycleObserver 组成，解决生命周期感知问题。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_17_09_Android_Room.md&title=Android%20Room%20%E7%90%86%E8%A7%A3&date=2018-04-17&tag=Jetpack" data-tags="android jetpack" data-search="room 数据库 sqlite">
+            <div class="blog-meta"><span>2018-04-17</span><span class="dot"></span><span>Jetpack</span></div>
+            <h3 class="blog-title">Android Room 理解</h3>
+            <p class="blog-excerpt">Google 2017 I/O 推出的官方数据库框架 Room，对 SQLite API 的一层优雅封装。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-10-31</bd>
-					</p>
-					<h4>魅族手机onTouchEvent 、onLongClick踩坑</h4>
-					<p>手机在EditText长按进行粘贴，会触发OnLongClick 的事件，但是我在魅族的手机EditText长按进行粘贴，如果做了onTouchEvent监听，死活的都不会触发OnLongClick 的事件，不够onTouchEvent返回的是true还是false
-						都白费，当然也不会进行粘贴；其他的手机都是按照正常的节奏来，就只有魅族！ </p>
-					<p>
-						<a href="blog/2018/01/blog_01_11_17">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_11_10.md&title=Android%20%E5%90%84%E7%89%88%E6%9C%AC%E7%9A%84%E5%BC%82%E5%90%8C%EF%BC%88%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0%EF%BC%89&date=2018-04-11&tag=Android" data-tags="android" data-search="android 版本 异同">
+            <div class="blog-meta"><span>2018-04-11</span><span class="dot"></span><span>Android</span></div>
+            <h3 class="blog-title">Android 各版本的异同（持续更新）</h3>
+            <p class="blog-excerpt">每个 Android 版本都更新了不同的功能与设定，本文持续整理各版本差异。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_09_12.md&title=Android%20TileService%20%E2%80%94%20%E6%B7%BB%E5%8A%A0%E5%BF%AB%E9%80%9F%E8%AE%BE%E5%AE%9A&date=2018-04-09&tag=Android%20N" data-tags="android" data-search="tileservice 快速设定">
+            <div class="blog-meta"><span>2018-04-09</span><span class="dot"></span><span>Android N</span></div>
+            <h3 class="blog-title">Android TileService — 添加快速设定</h3>
+            <p class="blog-excerpt">Android N 新功能：允许三方应用向系统下拉设定中添加自己的快速开关。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<!-- +++++ Second Post +++++ -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-12</bd>
-					</p>
-					<h4>Java中ArrayList和LinkedList区别</h4>
+          <a class="blog-card" href="post.html?p=blog/2018/04/blog_04_03_09.md&title=Java%20%E7%AE%97%E6%B3%95%E9%9B%86%E5%90%88&date=2018-04-03&tag=Algorithm" data-tags="java" data-search="java 算法 集合">
+            <div class="blog-meta"><span>2018-04-03</span><span class="dot"></span><span>Algorithm</span></div>
+            <h3 class="blog-title">Java 算法集合</h3>
+            <p class="blog-excerpt">算法是古老而庞大的学科，按照不同应用场景演化出多种类别。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-					<p>在很多场景下ArrayList更受欢迎，但是还有些情况下LinkedList更为合适。</p>
-					<p>
-						<a href="blog/2018/01/blog_01_12_09">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_11_17.md&title=%E9%AD%85%E6%97%8F%E6%89%8B%E6%9C%BA%20onTouchEvent%E3%80%81onLongClick%20%E8%B8%A9%E5%9D%91&date=2017-10-31&tag=Bug" data-tags="android" data-search="魅族 ontouchevent onlongclick">
+            <div class="blog-meta"><span>2017-10-31</span><span class="dot"></span><span>Bug</span></div>
+            <h3 class="blog-title">魅族手机 onTouchEvent、onLongClick 踩坑</h3>
+            <p class="blog-excerpt">在魅族手机上 EditText 长按粘贴时 onTouchEvent 与 OnLongClick 的奇怪行为记录。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
-	</div>
-	<!-- /white -->
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-19 11:23:33</bd>
-					</p>
-					<h4>Dagger2-Android 使用详解</h4>
-					<p>Dagger2是Dagger的升级版，是一个依赖注入框架，现在由Google接手维护 https://google.github.io/dagger/
-					</p>
-					<p>
-						<a href="blog/2018/01/blog_01_19_11_Dagger">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_12_09.md&title=Java%20%E4%B8%AD%20ArrayList%20%E5%92%8C%20LinkedList%20%E5%8C%BA%E5%88%AB&date=2018-01-12&tag=Java" data-tags="java" data-search="arraylist linkedlist 区别">
+            <div class="blog-meta"><span>2018-01-12</span><span class="dot"></span><span>Java</span></div>
+            <h3 class="blog-title">Java 中 ArrayList 和 LinkedList 区别</h3>
+            <p class="blog-excerpt">很多场景下 ArrayList 更受欢迎，但有些情况 LinkedList 才是更合适的选择。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_19_11_Dagger.md&title=Dagger2-Android%20%E4%BD%BF%E7%94%A8%E8%AF%A6%E8%A7%A3&date=2018-01-19&tag=DI" data-tags="android" data-search="dagger2 依赖注入">
+            <div class="blog-meta"><span>2018-01-19</span><span class="dot"></span><span>DI</span></div>
+            <h3 class="blog-title">Dagger2-Android 使用详解</h3>
+            <p class="blog-excerpt">Dagger 2 是 Google 维护的依赖注入框架，本文系统梳理在 Android 中的使用方式。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-10</bd>
-					</p>
-					<h4>Android使用Gradle统一配置依赖版本</h4>
+          <a class="blog-card" href="post.html?p=blog/2018/01/bolg_01_10_10.md&title=Android%20%E4%BD%BF%E7%94%A8%20Gradle%20%E7%BB%9F%E4%B8%80%E9%85%8D%E7%BD%AE%E4%BE%9D%E8%B5%96%E7%89%88%E6%9C%AC&date=2018-01-10&tag=Gradle" data-tags="android" data-search="gradle 依赖 版本">
+            <div class="blog-meta"><span>2018-01-10</span><span class="dot"></span><span>Gradle</span></div>
+            <h3 class="blog-title">Android 使用 Gradle 统一配置依赖版本</h3>
+            <p class="blog-excerpt">模块化 / 组件化开发中如何用 Gradle 统一管理依赖版本，提升编译效率。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-					<p>在Android开发中我们常常的会运用到模块化、组件化的开发方式，同时我们可以能会用到多个的Lib，但是有可能我们每个人使用的版本不一致，导致编译时间过长，我们现在开发中都是使用Gradle来依赖管理，那我们是否可以统一我们的版本，提高效率呢？</p>
-					<p>
-						<a href="blog/2018/01/bolg_01_10_10">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_17_11.md&title=Android%20Activity%20%E5%90%AF%E5%8A%A8%E6%A8%A1%E5%BC%8F&date=2018-01-17&tag=Android" data-tags="android" data-search="activity 启动模式 launchmode">
+            <div class="blog-meta"><span>2018-01-17</span><span class="dot"></span><span>Android</span></div>
+            <h3 class="blog-title">Android Activity 启动模式</h3>
+            <p class="blog-excerpt">Activity 四种启动模式：standard、singleTop、singleTask、singleInstance。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-17</bd>
-					</p>
-					<h4>Android Activity启动模式</h4>
-					<p>在Android的开发中，常常需要在APP中几个Activity进行跳转，对应的Activity有4种的启动模式：standard、singleTop、singleTask、singleInstance</p>
-					<p>
-						<a href="blog/2018/01/blog_01_17_11">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_16_09.md&title=Android%20%E5%B8%B8%E7%94%A8%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F&date=2018-01-16&tag=Pattern" data-tags="java android" data-search="设计模式 design pattern">
+            <div class="blog-meta"><span>2018-01-16</span><span class="dot"></span><span>Pattern</span></div>
+            <h3 class="blog-title">Android 常用设计模式</h3>
+            <p class="blog-excerpt">对于开发人员，设计模式是必过的一道坎，过了你的整体水平都会上升一个档次。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-16</bd>
-					</p>
-					<h4>Android 常用设计模式</h4>
-					<p>对于开发人员，设计模式是必须过的一道坎，过了这到坎，你的整体代码水平都会上升一个档次...</p>
-					<p>
-						<a href="blog/2018/01/blog_01_16_09">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/12/blog_12_28_13.md&title=RxJava2%20%E5%AD%A6%E4%B9%A0%EF%BC%88%E4%BA%8C%EF%BC%89&date=2017-12-28&tag=RxJava" data-tags="rxjava android" data-search="rxjava2 rxandroid 操作符">
+            <div class="blog-meta"><span>2017-12-28</span><span class="dot"></span><span>RxJava</span></div>
+            <h3 class="blog-title">RxJava2 学习（二）</h3>
+            <p class="blog-excerpt">RxAndroid 学习与操作符的实战理解。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+          <a class="blog-card" href="post.html?p=blog/2017/12/blog_12_14_13.md&title=RxJava2%20%E5%AD%A6%E4%B9%A0%EF%BC%88%E4%B8%80%EF%BC%89&date=2017-12-14&tag=RxJava" data-tags="rxjava android" data-search="rxjava 观察者 observable">
+            <div class="blog-meta"><span>2017-12-14</span><span class="dot"></span><span>RxJava</span></div>
+            <h3 class="blog-title">RxJava2 学习（一）</h3>
+            <p class="blog-excerpt">RxJava 四个基本概念：Observable、Observer、subscribe 与事件。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-12-28</bd>
-					</p>
-					<h4>RxJava2  学习（二）</h4>
-					<p>RxAndroid 学习和操作符的理解</p>
-					<p>
-						<a href="blog/2017/12/blog_12_28_13">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2018/01/blog_01_12_14.md&title=Java%20%E9%9B%86%E5%90%88&date=2018-01-12&tag=Java" data-tags="java" data-search="java 集合 collection">
+            <div class="blog-meta"><span>2018-01-12</span><span class="dot"></span><span>Java</span></div>
+            <h3 class="blog-title">Java 集合</h3>
+            <p class="blog-excerpt">集合的特性、用途，以及在不同集合类型之间的转换方式。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
-	<!-- +++++ Footer Section +++++ -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-12-14</bd>
-					</p>
-					<h4>JRxJava2  学习（一）</h4>
-					<p>RxJava 有四个基本概念：Observable (可观察者，即被观察者)、 Observer (观察者)、 subscribe (订阅)、事件。Observable 和 Observer 通过 subscribe() 方法实现订阅关系，从而 Observable 可以在需要的时候发出事件来通知 Observer。</p>
-					<p>
-						<a href="blog/2017/12/blog_12_28_13">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/06/blog_06_11_10.md&title=Java%20%E5%9B%9B%E7%A7%8D%E5%BC%95%E7%94%A8%EF%BC%9A%E5%BC%BA%20/%20%E8%BD%AF%20/%20%E5%BC%B1%20/%20%E8%99%9A&date=2017-06-11&tag=Java" data-tags="java" data-search="java 引用 强引用 弱引用 软引用 虚引用">
+            <div class="blog-meta"><span>2017-06-11</span><span class="dot"></span><span>Java</span></div>
+            <h3 class="blog-title">Java 四种引用：强 / 软 / 弱 / 虚</h3>
+            <p class="blog-excerpt">Java 四种引用类型的区别与典型应用场景。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+          <a class="blog-card" href="post.html?p=blog/2017/05/blog_05_13_10.md&title=WebSocket%20vs%20HTTP%20vs%20Socket%20%E7%9A%84%E5%8C%BA%E5%88%AB&date=2017-05-13&tag=Network" data-tags="network" data-search="websocket http socket im">
+            <div class="blog-meta"><span>2017-05-13</span><span class="dot"></span><span>Network</span></div>
+            <h3 class="blog-title">WebSocket vs HTTP vs Socket 的区别</h3>
+            <p class="blog-excerpt">IM 项目实践中对 WebSocket、HTTP、Socket 的对比与选型思考。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<!-- +++++ Third Post +++++ -->
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2018-01-12</bd>
-					</p>
-					<h4>Java集合</h4>
-					<p>集合的特性和用途，以及在不同的集合类型之间转换的方式。</p>
-					<p>
-						<a href="blog/2018/01/blog_01_12_14">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/05/blog_05_11_17.md&title=WebSocket%20%E5%8E%9F%E7%90%86%E5%8F%8A%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B&date=2017-05-11&tag=Network" data-tags="network" data-search="websocket 原理 协议">
+            <div class="blog-meta"><span>2017-05-11</span><span class="dot"></span><span>Network</span></div>
+            <h3 class="blog-title">WebSocket 原理及技术简介</h3>
+            <p class="blog-excerpt">WebSocket 通过握手机制在客户端与服务器间建立类 TCP 的连接，方便 C-S 通信。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
-	<!-- +++++ Footer Section +++++ -->
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-06-11</bd>
-					</p>
-					<h4>Java四种引用包括强引用，软引用，弱引用，虚引用。</h4>
-					<p>Java四种引用包括强引用，软引用，弱引用，虚引用。</p>
-					<p>
-						<a href="blog/2017/06/blog_06_11_10">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/blog_04_17_10_Nullable_NotNull.md&title=Android%20%E4%B8%AD%E7%9A%84%20%40Nullable%20%E5%92%8C%20%40NotNull%20%E7%AD%89%E6%B3%A8%E8%A7%A3&date=2017-04-17&tag=Annotation" data-tags="android java" data-search="nullable notnull 注解">
+            <div class="blog-meta"><span>2017-04-17</span><span class="dot"></span><span>Annotation</span></div>
+            <h3 class="blog-title">Android 中的 @Nullable 和 @NotNull 等注解</h3>
+            <p class="blog-excerpt">这些注解用于标注方法参数是否可传入 null 值，提升代码鲁棒性。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+          <a class="blog-card" href="post.html?p=blog/blog_FragmentManager.md&title=getFragmentManager%20%E4%B8%8E%20getSupportFragmentManager%20%E5%8C%BA%E5%88%AB&date=2016-10-10&tag=Fragment" data-tags="android" data-search="fragmentmanager getsupportfragmentmanager getchildfragmentmanager">
+            <div class="blog-meta"><span>2016-10-10</span><span class="dot"></span><span>Fragment</span></div>
+            <h3 class="blog-title">getFragmentManager 与 getSupportFragmentManager 区别</h3>
+            <p class="blog-excerpt">FragmentActivity、FragmentManager、FragmentTransaction 的关系与使用差异。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-05-13</bd>
-					</p>
-					<h4>WebSocket于HTTP 、WebSocket与Socket的区别</h4>
-					<p>最近在做一个IM 的项目，最近对于这块的理解比较模糊，这里对他们的不同和相同做一个区分，但是由于这个项目需要在IOS、Android和Web中多平台，最后选择了WebSocket；</p>
-					<p>
-						<a href="blog/2017/05/blog_05_13_10">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/04/blog_04_10-20.md&title=Android%20Context%20%E8%AF%A6%E8%A7%A3&date=2017-04-10&tag=Android" data-tags="android" data-search="context 上下文 application activity service">
+            <div class="blog-meta"><span>2017-04-10</span><span class="dot"></span><span>Android</span></div>
+            <h3 class="blog-title">Android Context 详解</h3>
+            <p class="blog-excerpt">Context 是抽象基类，子类有 Application、Activity 与 Service。它们之间究竟有何不同？</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+          <a class="blog-card" href="post.html?p=blog/2017/04/blog_java_stack_heap.md&title=Java%20%E6%A0%88%EF%BC%88stack%EF%BC%89%E4%B8%8E%E5%A0%86%EF%BC%88heap%EF%BC%89&date=2016-10-10&tag=Java" data-tags="java" data-search="java stack heap 栈 堆 内存">
+            <div class="blog-meta"><span>2016-10-10</span><span class="dot"></span><span>Java</span></div>
+            <h3 class="blog-title">Java 栈（stack）与堆（heap）</h3>
+            <p class="blog-excerpt">Java 内存模型中栈与堆的区别、用途与底层原理。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-05-11</bd>
-					</p>
-					<h4>WebSocket原理及技术简介</h4>
-					<p>websocket约定了一个通信的规范，通过一个握手的机制，客户端（浏览器）和服务器（webserver）之间能建立一个类似tcp的连接，从而方便c－s之间的通信。在websocket出现之前，web交互一般是基于http协议的短连接或者长连接。</p>
-					<p>
-						<a href="blog/2017/05/blog_05_11_17">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/04/Java_String_StringBuilder_StringBuffer.md&title=String%E3%80%81StringBuilder%E3%80%81StringBuffer%20%E5%8C%BA%E5%88%AB&date=2017-04-10&tag=Java" data-tags="java" data-search="string stringbuilder stringbuffer 区别">
+            <div class="blog-meta"><span>2017-04-10</span><span class="dot"></span><span>Java</span></div>
+            <h3 class="blog-title">String、StringBuilder、StringBuffer 区别</h3>
+            <p class="blog-excerpt">学习 Java 过程中常遇到的字符串三剑客对比与最佳实践。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+          <a class="blog-card" href="post.html?p=blog/2017/04/android_runtimeexcption.md&title=Android%20%E5%B8%B8%E8%A7%81%E7%9A%84%E5%87%A0%E7%A7%8D%20RuntimeException&date=2016-10-10&tag=Android" data-tags="android" data-search="runtimeexception 异常 错误">
+            <div class="blog-meta"><span>2016-10-10</span><span class="dot"></span><span>Android</span></div>
+            <h3 class="blog-title">Android 常见的几种 RuntimeException</h3>
+            <p class="blog-excerpt">日常开发中容易遇到的 RuntimeException 类型与处理方式。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-04-17 10:40:12</bd>
-					</p>
-					<h4> 安卓中的@Nullable和NotNull 等 注释注释</h4>
-					<p>这些注解是用来标注方法是否能传入null值，如果可以传入NUll值，则标记为nullbale，</p>
-					<p>
-						<a href="blog/2017/blog_04_17_10_Nullable_NotNull">详情...</a>
-					</p>
-				</div>
+          <a class="blog-card" href="post.html?p=blog/2017/04/android_thread_pool.md&title=Android%20%E7%BA%BF%E7%A8%8B%E6%B1%A0&date=2017-04-10&tag=Thread" data-tags="android java" data-search="线程池 threadpoolexecutor newfixedthreadpool">
+            <div class="blog-meta"><span>2017-04-10</span><span class="dot"></span><span>Thread</span></div>
+            <h3 class="blog-title">Android 线程池</h3>
+            <p class="blog-excerpt">ThreadPoolExecutor、newFixedThreadPool、newCachedThreadPool、newSingleThreadExecutor、newScheduledThreadPool 的对比与选型。</p>
+            <span class="blog-readmore">阅读全文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+        </div>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2016-10-10</bd>
-					</p>
-					<h4> getFragmentManager、getSupportFragmentManager和getChildFragmentManager 的区别</h4>
-					<p>使用Fragment需要熟悉几个类，包括FragmentActivity、FragmentManager、 FragmentTranscation，一个FragmentActivity可以包含多个Fragment，谁来管理？</p>
-					<p>
-						<a href="blog/blog_FragmentManager">详情...</a>
-					</p>
-				</div>
+        <div class="empty-state" id="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;margin:0 auto 1rem;color:var(--text-faint)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p style="margin:0">没有找到匹配的文章，换个关键词试试？</p>
+        </div>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+      </div>
+    </section>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-04-10 20:10:12</bd>
-					</p>
-					<h4> Android Context 详解</h4>
-					<p>在Android 中Context 的意思就是“上下文”，从类的继承来说，Context作为一个抽象的基类，它的实现子类有三种：Application、Activity和Service（估计这么说，暂时不管ContextWrapper等类）那么这三种有没有区别呢？为什么通过任意的Context访问资源都得到的是同一套资源呢？getApplication和getApplicationContext有什么区别呢？应用中到底有多少个Context呢？</p>
-					<p>
-						<a href="blog/2017/04/blog_04_10-20">详情...</a>
-					</p>
-				</div>
+  </main>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2016-10-10</bd>
-					</p>
-					<h4> Java 栈(stack)与堆(heap)</h4>
-					<p>Java 栈(stack)与堆(heap)</p>
-					<p>
-						<a href="blog/2017/04/blog_java_stack_heap">详情...</a>
-					</p>
-				</div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-04-10 20:10:12</bd>
-					</p>
-					<h4>Java中的String，StringBuilder，StringBuffer三者的区别</h4>
-					<p>在学习Java的过程中经常,遇到了这样一个问题，就是String,StringBuilder以及StringBuffer这三个类之间有什么区别呢，自己从网上搜索了一些资料，有所了解了之后在这里整理一下</p>
-					<p>
-						<a href="blog/2017/04/Java_String_StringBuilder_StringBuffer">详情...</a>
-					</p>
-				</div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
+      </div>
+    </div>
+  </footer>
 
-	<div id="white">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2016-10-10</bd>
-					</p>
-					<h4> Android常见的几种RuntimeException</h4>
-					<p>Android常见的几种RuntimeException</p>
-					<p>
-						<a href="blog/2017/04/android_runtimeexcption">详情...</a>
-					</p>
-				</div>
+  <script src="assets/js/site.js" defer></script>
+  <script>
+    (function () {
+      var input = document.getElementById('blog-search');
+      var list = document.getElementById('blog-list');
+      var empty = document.getElementById('empty-state');
+      if (!input || !list) return;
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /white -->
+      var cards = Array.prototype.slice.call(list.querySelectorAll('[data-search]'));
 
-	<div id="grey">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2">
-					<p>
-						<img src="assets/img/user.png" width="50px" height="50px">
-						<ba>Jay Qiu</ba>
-					</p>
-					<p>
-						<bd>2017-04-10 20:10:12</bd>
-					</p>
-					<h4>Android 线程池</h4>
-					<p>ThreadPoolExecutor、newFixedThreadPool、newCachedThreadPool、newSingleThreadExecutor、NewScheduledThreadPool</p>
-					<p>
-						<a href="blog/2017/04/android_thread_pool">详情...</a>
-					</p>
-				</div>
+      function applyFilter() {
+        var q = (input.value || '').trim().toLowerCase();
+        var activeBtn = document.querySelector('.filter-btn.active');
+        var tag = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
+        var visible = 0;
+        cards.forEach(function (card) {
+          var search = (card.getAttribute('data-search') || '').toLowerCase()
+                       + ' ' + (card.textContent || '').toLowerCase();
+          var tags = card.getAttribute('data-tags') || '';
+          var matchQ = !q || search.indexOf(q) !== -1;
+          var matchT = tag === 'all' || tags.split(/\s+/).indexOf(tag) !== -1;
+          var show = matchQ && matchT;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('show', visible === 0);
+      }
 
-			</div>
-			<!-- /row -->
-		</div>
-		<!-- /container -->
-	</div>
-	<!-- /grey -->
-
-
-	
-	<div id="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-4">
-					<h4>My Bunker</h4>
-					<p>
-						微信:jay__qiu
-						<br/> QQ：840845087,
-						<br/> 中国.成都.
-					</p>
-				</div>
-				<!-- /col-lg-4 -->
-
-				<div class="col-lg-4">
-					<h4>My Links</h4>
-					<p>
-						<a href="#">Dribbble</a>
-						<br/>
-						<a href="#">Twitter</a>
-						<br/>
-						<a href="#">Facebook</a>
-					</p>
-				</div>
-				<!-- /col-lg-4 -->
-
-				<div class="col-lg-4">
-					<h4>About Stanley</h4>
-					<p>This cute theme was created to showcase your work in a simple way. Use it wisely.More Templates </p>
-				</div>
-
-			</div>
-
-		</div>
-	</div>
-
-
-	<!-- Bootstrap core JavaScript
-    ================================================== -->
-	<!-- Placed at the end of the document so the pages load faster -->
-	<script src="assets/js/bootstrap.min.js"></script>
+      input.addEventListener('input', applyFilter);
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          setTimeout(applyFilter, 0);
+        });
+      });
+    })();
+  </script>
 </body>
-
 </html>

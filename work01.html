@@ -1,118 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="../../docs-assets/ico/favicon.png">
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="电信流流顺 —— 四川电信用户专属流量监控 App，由 JayQiu 参与开发。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-    <title>JAYQIU</title>
+  <title>电信流流顺 · Work — JayQiu</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
 
+  <a href="#main" class="skip-link">跳到主要内容</a>
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/main.css" rel="stylesheet">
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
 
-    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-    <script src="assets/js/hover.zoom.js"></script>
-    <script src="assets/js/hover.zoom.conf.js"></script>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
-  </head>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <body>
+  <main id="main">
 
-    <!-- Static navbar -->
-    <div class="navbar navbar-inverse navbar-static-top">
+    <!-- Page Header -->
+    <section class="page-header">
       <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html">JAYQIU的博客</a>
+        <div class="reveal">
+          <a href="work.html" class="btn btn-ghost btn-sm" style="margin-bottom:1.25rem;padding-left:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回作品集
+          </a>
+          <div class="row gap-2" style="margin-bottom:1rem">
+            <span class="badge">运营商</span>
+            <span class="chip">流量监控</span>
+            <span class="chip">Android</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom:.5rem">电信流流顺</h1>
+          <p class="page-subtitle" style="margin:0">四川电信为电信用户打造的专属手机流量监控软件，电信计费级精准查询。</p>
         </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
+      </div>
+    </section>
+
+    <!-- Detail Content -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="detail">
+
+          <div class="reveal">
+            <img class="detail-cover" src="assets/img/portfolio/index_11.jpg" alt="电信流流顺 主视觉">
+
+            <h2 class="section-title" style="font-size:1.5rem">项目简介</h2>
+            <p>
+              流流顺是四川电信为电信用户打造的专属手机流量监控软件。用户可获得电信计费级的精准流量查询，
+              方便地进行各种流量包订购，是手机上网的必备工具，贴身的流量管家。
+            </p>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">主要功能</h3>
+            <ul style="color:var(--text-soft);line-height:2;padding-left:1.25rem">
+              <li>电信计费级流量查询：精准到字节，与运营商账单完全一致</li>
+              <li>多套餐管理：支持多个流量包的可视化进度展示</li>
+              <li>流量包订购：内嵌运营商订购流程，一键开通</li>
+              <li>到量提醒、超额预警：避免不必要的流量费用</li>
+            </ul>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">项目截图</h3>
+            <div class="detail-gallery">
+              <img src="assets/img/portfolio/index_03.jpg" alt="流流顺 截图 1" loading="lazy">
+              <img src="assets/img/portfolio/index_05.jpg" alt="流流顺 截图 2" loading="lazy">
+              <img src="assets/img/portfolio/index_07.jpg" alt="流流顺 截图 3" loading="lazy">
+              <img src="assets/img/portfolio/index_09.jpg" alt="流流顺 截图 4" loading="lazy">
+            </div>
+          </div>
+
+          <aside class="reveal">
+            <div class="info-card">
+              <h3 style="margin:0;font-size:1.125rem">项目信息</h3>
+              <dl>
+                <dt>客户</dt><dd>四川电信</dd>
+                <dt>类型</dt><dd>移动 App</dd>
+                <dt>平台</dt><dd>Android</dd>
+                <dt>角色</dt><dd>Android 开发</dd>
+                <dt>年份</dt><dd>2014</dd>
+              </dl>
+              <a class="btn btn-primary" href="http://wapsc.189.cn/lls" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                下载地址
+              </a>
+              <a class="btn btn-outline" href="contact.html">联系咨询</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="work.html">Work</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
       </div>
     </div>
-	
-	
-	<!-- +++++ Projects Section +++++ -->
-	
-	<div class="container pt">
-		<div class="row mt">
-			<div class="col-lg-6 col-lg-offset-3 centered">
-				<p><img class="img-responsive" src="assets/img/portfolio/index_11.jpg" alt=""></p>
-				<hr>
-				<a href="http://wapsc.189.cn/lls">下载地址</a>
-				<p>流流顺是四川电信为电信用户打造的专属手机流量监控软件。用户可获得电信计费级的精准流量查询，方便的进行各种流量包的订购，是手机上网的必备工具，贴身的流量管家！</p>
-			</div>
-		</div>
-		<div class="row mt centered">	
-			<div class="col-lg-8 col-lg-offset-2">
-				<p><img class="img-responsive" src="assets/img/portfolio/index_03.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/portfolio/index_05.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/portfolio/index_07.jpg" alt=""></p>
-				<p><img class="img-responsive" src="assets/img/portfolio/index_09.jpg" alt=""></p>
-				<p><bt>Client: <a href="#">BlackTie.co</a></bt> - <bt>Type: <a href="#">Illustration</a></bt> - <bt>Date: <a href="#">January 2014</a></bt></p>
-			</div>
-		</div><!-- /row -->
-	</div><!-- /container -->
-	
-	
-	<!-- +++++ Footer Section +++++ -->
-	
-	<div id="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-4">
-					<h4>My Bunker</h4>
-					<p>
-						微信:jay__qiu<br/>
-						QQ：840845087, <br/>
-						中国.成都.
-					</p>
-				</div><!-- /col-lg-4 -->
+  </footer>
 
-				<div class="col-lg-4">
-					<h4>My Links</h4>
-					<p>
-						<a href="#">Dribbble</a><br/>
-						<a href="#">Twitter</a><br/>
-						<a href="#">Facebook</a>
-					</p>
-				</div><!-- /col-lg-4 -->
-
-				<div class="col-lg-4">
-					<h4>About Stanley</h4>
-					<p>This cute theme was created to showcase your work in a simple way. Use it wisely.More Templates </p>
-				</div>
-			
-			</div>
-		
-		</div>
-	</div>
-	
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+  <script src="assets/js/site.js" defer></script>
+</body>
 </html>

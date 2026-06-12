@@ -1,136 +1,311 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="../../docs-assets/ico/favicon.png">
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="JayQiu 的项目作品集 —— 教育、运动、通讯 SDK 等多领域 Android 项目。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-    <title>JAYQIU </title>
+  <title>Work — JayQiu</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+      margin-bottom: 2.25rem;
+    }
+    .filter-btn {
+      padding: .5rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      border-radius: var(--radius-full);
+      font-size: .875rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background-color var(--t-fast) var(--ease),
+                  color var(--t-fast) var(--ease),
+                  border-color var(--t-fast) var(--ease);
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-foreground);
+      border-color: var(--accent);
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
 
+  <a href="#main" class="skip-link">跳到主要内容</a>
 
-    <!-- Custom styles for this template -->
-    <link href="assets/css/main.css" rel="stylesheet">
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
 
-    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-    <script src="assets/js/hover.zoom.js"></script>
-    <script src="assets/js/hover.zoom.conf.js"></script>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
-  </head>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <body>
+  <main id="main">
 
-    <!-- Static navbar -->
-    <div class="navbar navbar-inverse navbar-static-top">
+    <!-- Page Header -->
+    <section class="page-header centered">
       <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html">JAYQIU的博客</a>
+        <div class="reveal">
+          <span class="badge">Portfolio</span>
+          <h1 class="page-title">作品集</h1>
+          <p class="page-subtitle">过去 10 年参与 / 主导的代表性项目，从运营商到 SDK，覆盖完整产品生命周期。</p>
         </div>
-        <div class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
+      </div>
+    </section>
+
+    <!-- Project Grid -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar reveal" data-filter-group role="tablist" aria-label="项目分类">
+          <button type="button" class="filter-btn active" data-filter="all">全部</button>
+          <button type="button" class="filter-btn" data-filter="telecom">运营商</button>
+          <button type="button" class="filter-btn" data-filter="edu">教育</button>
+          <button type="button" class="filter-btn" data-filter="sport">体育社区</button>
+          <button type="button" class="filter-btn" data-filter="sdk">SDK</button>
+        </div>
+
+        <div class="grid grid-2 reveal" data-filter-target>
+
+          <a class="project-card" href="work01.html" data-tags="telecom">
+            <div class="project-cover">
+              <img src="assets/img/portfolio/liuliushun.png" alt="电信流流顺 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">电信流流顺</h3>
+              <p class="card-text">四川电信用户专属流量监控 App,提供精准查询与流量包订购。</p>
+              <div class="project-meta">
+                <span class="chip">运营商</span>
+                <span class="chip">流量管理</span>
+              </div>
+              <span class="project-arrow">
+                查看详情
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="project-card" href="work_ayedu.html" data-tags="edu">
+            <div class="project-cover">
+              <img src="assets/img/ayedu/ayedu_01.jpg" alt="昂阳宝 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">昂阳宝</h3>
+              <p class="card-text">学生安全管理系统,连接家庭与学校,实时掌握孩子的日常安全。</p>
+              <div class="project-meta">
+                <span class="chip">教育</span>
+                <span class="chip">家校通讯</span>
+              </div>
+              <span class="project-arrow">
+                查看详情
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="project-card" href="work_aiyuke.html" data-tags="sport">
+            <div class="project-cover">
+              <img src="assets/img/portfolio/aiyuke_01.jpg" alt="爱羽客 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">爱羽客</h3>
+              <p class="card-text">国内专业羽毛球社区 App：约球、看球、学球，一站式服务。</p>
+              <div class="project-meta">
+                <span class="chip">体育社区</span>
+                <span class="chip">UGC</span>
+              </div>
+              <span class="project-arrow">
+                查看详情
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="project-card" href="https://adk.tiyushe.com/aidiaoke/site/index.html" target="_blank" rel="noopener" data-tags="sport">
+            <div class="project-cover">
+              <img src="assets/img/portfolio/aidiaoke_01.png" alt="爱钓客 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">爱钓客</h3>
+              <p class="card-text">面向钓鱼爱好者的内容与社区平台，集结赛事、教学与论坛。</p>
+              <div class="project-meta">
+                <span class="chip">户外</span>
+                <span class="chip">社交</span>
+              </div>
+              <span class="project-arrow">
+                访问官网
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="project-card" href="http://app.aipingke.com/" target="_blank" rel="noopener" data-tags="sport">
+            <div class="project-cover">
+              <img src="assets/img/aipingke/aipingke_01.png" alt="爱乒客 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">爱乒客</h3>
+              <p class="card-text">乒乓球爱好者的垂直社区 App，连接全国球友与俱乐部。</p>
+              <div class="project-meta">
+                <span class="chip">体育社区</span>
+                <span class="chip">移动端</span>
+              </div>
+              <span class="project-arrow">
+                访问官网
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="project-card" href="work_imsdk.html" data-tags="sdk">
+            <div class="project-cover">
+              <img src="assets/img/portfolio/im_01.png" alt="IMSDK 项目封面" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">IMSDK / IMShareSDK</h3>
+              <p class="card-text">即时通讯能力 SDK，云端开放 REST API + 多端客户端 SDK。</p>
+              <div class="project-meta">
+                <span class="chip">SDK</span>
+                <span class="chip">IM</span>
+                <span class="chip">多平台</span>
+              </div>
+              <span class="project-arrow">
+                查看详情
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="
+          padding: 3rem 2rem;
+          border-radius: var(--radius-lg);
+          background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)) 0%, var(--surface) 70%);
+          border: 1px solid var(--border);
+          text-align: center;
+        ">
+          <h2 class="section-title">想合作？</h2>
+          <p class="section-desc" style="margin-bottom:1.5rem">技术咨询、外包项目或长期合作，欢迎来信。</p>
+          <a class="btn btn-primary" href="contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            联系我
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="work.html">Work</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
       </div>
     </div>
-	
-	
-	<!-- +++++ Projects Section +++++ -->
-	
-	<div class="container pt">
-		<div class="row mt">
-			<div class="col-lg-6 col-lg-offset-3 centered">
-				<h3>MY WORK</h3>
-				<hr>
-				<p>项目展示</p>
-			</div>
-		</div>
-		<div class="row mt centered">	
-			<div class="col-lg-4">
-				<a class="zoom green" href="work01.html"><img class="img-responsive" src="assets/img/portfolio/liuliushun.png" alt="" /></a>
-				<p>电信流流顺</p>
-			</div>
-			<div class="col-lg-4">
-				<a class="zoom green" href="work_ayedu.html"><img class="img-responsive" src="assets/img/ayedu/ayedu_01.jpg" alt="" /></a>
-				<p>昂阳宝</p>
-			</div>
-			<div class="col-lg-4">
-				<a class="zoom green" href="work_aiyuke.html"><img class="img-responsive" src="assets/img/portfolio/aiyuke_01.jpg" alt="" /></a>
-				<p>爱羽客</p>
-			</div>
-		</div><!-- /row -->
-		<div class="row mt centered">	
-			<div class="col-lg-4">
-				<a class="zoom green" href="https://adk.tiyushe.com/aidiaoke/site/index.html"  target="_blank"><img class="img-responsive" src="assets/img/portfolio/aidiaoke_01.png" alt="" /></a>
-				<p>爱钓客</p>
-			</div>
-			<div class="col-lg-4">
-				<a class="zoom green" href="http://app.aipingke.com/" target="_blank"><img class="img-responsive" src="assets/img/aipingke/aipingke_01.png" alt="" /></a>
-				<p>爱乒客</p>
-			</div>
-			<div class="col-lg-4">
-				<a class="zoom green" href="work_imsdk.html"><img class="img-responsive" src="assets/img/portfolio/im_01.png" alt="" /></a>
-				<p>IMSDK 、IMShareSDK</p>
-			</div>
-		</div><!-- /row -->
-	</div><!-- /container -->
-	
-	
-	<!-- +++++ Footer Section +++++ -->
-	
-	<div id="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-4">
-					<h4>My Bunker</h4>
-					<p>
-						微信:jay__qiu<br/>
-						QQ：840845087, <br/>
-						中国.成都.
-					</p>
-				</div><!-- /col-lg-4 -->
+  </footer>
 
-				<div class="col-lg-4">
-					<h4>My Links</h4>
-					<p>
-						<a href="#">Dribbble</a><br/>
-						<a href="#">Twitter</a><br/>
-						<a href="#">Facebook</a>
-					</p>
-				</div><!-- /col-lg-4 -->
-
-				<div class="col-lg-4">
-					<h4>About Stanley</h4>
-					<p>This cute theme was created to showcase your work in a simple way. Use it wisely.More Templates </p>
-				</div>
-			
-			</div>
-		
-		</div>
-	</div>
-	
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="assets/js/bootstrap.min.js"></script>
-  </body>
+  <script src="assets/js/site.js" defer></script>
+</body>
 </html>

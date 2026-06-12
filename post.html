@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="JayQiu 的博客文章阅读页。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
+
+  <title>文章阅读 — JayQiu Blog</title>
+
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <style>
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), #7c3aed);
+      z-index: 60;
+      transition: width .12s linear;
+    }
+
+    /* Markdown rendered content */
+    .md {
+      font-family: var(--font-sans);
+      color: var(--text-soft);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+    .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+      color: var(--text);
+      font-family: var(--font-display);
+      letter-spacing: -.02em;
+      line-height: 1.3;
+      margin: 2.5rem 0 1rem;
+      scroll-margin-top: calc(var(--nav-h) + 1rem);
+    }
+    .md h1 { font-size: 2rem; margin-top: 0; }
+    .md h2 {
+      font-size: 1.5rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .md h3 { font-size: 1.25rem; }
+    .md h4 { font-size: 1.0625rem; }
+
+    .md p { margin: 0 0 1.25rem; }
+    .md a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+    .md a:hover { text-decoration-color: var(--accent); }
+
+    .md ul, .md ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+    .md li { margin-bottom: .375rem; }
+    .md li > ul, .md li > ol { margin-top: .375rem; margin-bottom: .375rem; }
+
+    .md blockquote {
+      margin: 1.5rem 0;
+      padding: .75rem 1.25rem;
+      border-left: 3px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      color: var(--text-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .md blockquote > :last-child { margin-bottom: 0; }
+
+    .md img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      margin: 1.5rem auto;
+      display: block;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+    }
+
+    .md hr { margin: 2rem 0; }
+
+    .md table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: .9375rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .md th, .md td {
+      padding: .625rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .md th {
+      background: var(--bg-muted);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .md tr:nth-child(even) td { background: var(--bg-soft); }
+
+    /* Inline code */
+    .md :not(pre) > code {
+      font-family: var(--font-mono);
+      font-size: .9em;
+      padding: .125rem .375rem;
+      border-radius: 4px;
+      background: var(--bg-muted);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    /* Code block */
+    .md pre {
+      margin: 1.5rem 0;
+      padding: 0;
+      border-radius: var(--radius);
+      background: #0d1117;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .md pre code {
+      display: block;
+      padding: 1.25rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: .875rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      color: #e6edf3;
+      background: transparent;
+      -webkit-font-smoothing: auto;
+    }
+    .copy-code {
+      position: absolute;
+      top: .625rem;
+      right: .625rem;
+      padding: .375rem .625rem;
+      font-size: .75rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--t-fast) var(--ease),
+                  background-color var(--t-fast) var(--ease);
+    }
+    .md pre:hover .copy-code { opacity: 1; }
+    .copy-code:hover {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+    }
+    .copy-code.copied {
+      background: color-mix(in srgb, var(--success) 30%, transparent);
+      color: #fff;
+    }
+
+    /* Loading / error states */
+    .article-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+    }
+    .spinner {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .article-state svg {
+      width: 48px;
+      height: 48px;
+      color: var(--text-faint);
+      margin: 0 auto 1rem;
+      display: block;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Markdown + syntax highlight -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">跳到主要内容</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container">
+        <div class="article">
+
+          <a href="blog.html" class="btn btn-ghost btn-sm" style="margin-bottom:1.5rem;padding-left:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回博客列表
+          </a>
+
+          <header id="post-header" class="reveal" hidden>
+            <div id="post-tags" class="row gap-2" style="margin-bottom:1rem"></div>
+            <h1 id="post-title" style="margin-bottom:1.25rem">文章标题</h1>
+            <div class="article-meta">
+              <img src="assets/img/user.png" alt="Jay Qiu 头像">
+              <div>
+                <span class="article-author">Jay Qiu</span>
+                <span id="post-meta" class="article-date">—</span>
+              </div>
+            </div>
+          </header>
+
+          <div id="post-loading" class="article-state">
+            <div class="spinner"></div>
+            <p style="margin:0">正在加载文章…</p>
+          </div>
+
+          <div id="post-error" class="article-state" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p id="error-message" style="margin:0 0 1rem">无法加载文章</p>
+            <div id="error-actions" class="row" style="justify-content:center;gap:.5rem;flex-wrap:wrap"></div>
+            <a href="blog.html" class="btn btn-ghost btn-sm" style="margin-top:1.25rem">返回博客列表</a>
+          </div>
+
+          <div id="post-content" class="md reveal" hidden></div>
+
+          <div id="post-footer" hidden>
+            <hr style="margin-top:2.5rem">
+            <div class="row" style="justify-content:space-between">
+              <a href="blog.html" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                所有文章
+              </a>
+              <a href="contact.html" class="btn btn-primary">
+                联系作者
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(location.search);
+      var path  = params.get('p');
+      var title = params.get('title') || '';
+      var date  = params.get('date')  || '';
+      var tag   = params.get('tag')   || '';
+
+      var loading = document.getElementById('post-loading');
+      var error   = document.getElementById('post-error');
+      var content = document.getElementById('post-content');
+      var header  = document.getElementById('post-header');
+      var footer  = document.getElementById('post-footer');
+      var errMsg  = document.getElementById('error-message');
+      var errActs = document.getElementById('error-actions');
+
+      // ----- Project links for fallback (when fetch fails) -----
+      // GitHub Pages live deployment + raw source on GitHub
+      var SITE_BASE  = 'https://jayqiu.github.io/';
+      var RAW_BASE   = 'https://raw.githubusercontent.com/Jayqiu/jayqiu.github.io/master/';
+      var GITHUB_BASE = 'https://github.com/Jayqiu/jayqiu.github.io/blob/master/';
+
+      function addAction(label, href, primary, iconSvg) {
+        var a = document.createElement('a');
+        a.className = 'btn ' + (primary ? 'btn-primary' : 'btn-outline') + ' btn-sm';
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        if (iconSvg) a.innerHTML = iconSvg;
+        a.appendChild(document.createTextNode(label));
+        errActs.appendChild(a);
+        return a;
+      }
+
+      function showError(msg, p) {
+        loading.hidden = true;
+        error.hidden = false;
+        if (msg) errMsg.textContent = msg;
+        errActs.innerHTML = '';
+        if (p) {
+          var openSvg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;margin-right:.375rem"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+          addAction('在线打开（jayqiu.github.io）', SITE_BASE + 'post.html?' + location.search.substring(1), true, openSvg);
+          addAction('GitHub 源文件',  GITHUB_BASE + p, false, openSvg);
+          addAction('Raw Markdown',   RAW_BASE    + p, false, openSvg);
+        }
+      }
+
+      if (!path) {
+        showError('未指定文章路径');
+        return;
+      }
+
+      // Security: only allow paths inside /blog/
+      if (!/^blog\//i.test(path) || path.indexOf('..') !== -1) {
+        showError('非法的文章路径');
+        return;
+      }
+
+      // Ensure .md extension
+      if (!/\.md$/i.test(path)) path += '.md';
+
+      // Detect file:// — fetch will be blocked by browsers
+      if (location.protocol === 'file:') {
+        showError(
+          '当前是用 file:// 直接打开的本地文件，浏览器出于安全策略禁止读取其他本地文件。请使用以下方式查看文章：',
+          path
+        );
+        return;
+      }
+
+      // Normalise the directory so relative image paths inside the .md resolve correctly
+      var baseDir = path.replace(/[^\/]+$/, '');
+
+      // Show header preview while loading
+      if (title) {
+        document.getElementById('post-title').textContent = title;
+        document.title = title + ' — JayQiu Blog';
+      } else {
+        // derive a fallback title from the file name
+        var fn = path.split('/').pop().replace(/\.md$/i, '');
+        document.getElementById('post-title').textContent = fn;
+      }
+      var metaParts = [];
+      if (date) metaParts.push(date);
+      metaParts.push('源文件: ' + path);
+      document.getElementById('post-meta').textContent = metaParts.join(' · ');
+
+      if (tag) {
+        var tagsEl = document.getElementById('post-tags');
+        tag.split(',').forEach(function (t) {
+          t = t.trim();
+          if (!t) return;
+          var s = document.createElement('span');
+          s.className = 'chip';
+          s.textContent = t;
+          tagsEl.appendChild(s);
+        });
+      }
+
+      header.hidden = false;
+
+      // Configure marked + highlight.js
+      if (window.marked && window.hljs) {
+        marked.setOptions({
+          gfm: true,
+          breaks: false,
+          headerIds: true,
+          mangle: false,
+          highlight: function (code, lang) {
+            try {
+              if (lang && hljs.getLanguage(lang)) {
+                return hljs.highlight(code, { language: lang }).value;
+              }
+              return hljs.highlightAuto(code).value;
+            } catch (e) {
+              return code;
+            }
+          }
+        });
+      }
+
+      function renderMarkdown(md) {
+        if (!window.marked) {
+          // Fallback: plain pre block
+          var pre = document.createElement('pre');
+          pre.textContent = md;
+          content.appendChild(pre);
+          return;
+        }
+        var html = marked.parse(md);
+        content.innerHTML = html;
+
+        // Resolve relative image paths against the markdown's directory
+        content.querySelectorAll('img').forEach(function (img) {
+          var src = img.getAttribute('src') || '';
+          if (!src) return;
+          if (/^(https?:|data:|\/)/i.test(src)) return;
+          img.setAttribute('src', baseDir + src);
+          img.setAttribute('loading', 'lazy');
+        });
+
+        // Open external links in new tab
+        content.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          if (/^https?:\/\//i.test(href)) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
+          }
+        });
+
+        // Add copy button to code blocks
+        content.querySelectorAll('pre').forEach(function (pre) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-code';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', function () {
+            var code = pre.querySelector('code');
+            var text = code ? code.innerText : pre.innerText;
+            var fallback = function () {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+            };
+            var done = function () {
+              btn.textContent = 'Copied';
+              btn.classList.add('copied');
+              setTimeout(function () {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+              }, 1500);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(done, function () { fallback(); done(); });
+            } else {
+              fallback();
+              done();
+            }
+          });
+          pre.appendChild(btn);
+        });
+
+        // Re-derive title from first <h1> if not provided in URL
+        if (!title) {
+          var h1 = content.querySelector('h1');
+          if (h1) {
+            document.getElementById('post-title').textContent = h1.textContent.trim();
+            document.title = h1.textContent.trim() + ' — JayQiu Blog';
+            // remove the duplicate H1 inside the content
+            h1.parentNode.removeChild(h1);
+          }
+        }
+      }
+
+      // Load the markdown
+      fetch(path, { cache: 'no-cache' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then(function (md) {
+          renderMarkdown(md);
+          loading.hidden = true;
+          content.hidden = false;
+          footer.hidden = false;
+          // Trigger reveal animation
+          requestAnimationFrame(function () { content.classList.add('is-visible'); });
+        })
+        .catch(function (e) {
+          var msg = e && e.message ? e.message : '未知错误';
+          if (/Failed to fetch|NetworkError/i.test(msg)) {
+            showError(
+              '文章加载失败（' + msg + '）：可能是网络问题或本地未启动 http 服务。可点击下方按钮跳转查看：',
+              path
+            );
+          } else {
+            showError('文章加载失败：' + msg + '。请检查文件路径是否正确，或回到列表选择其他文章。', path);
+          }
+        });
+    })();
+  </script>
+</body>
+</html>

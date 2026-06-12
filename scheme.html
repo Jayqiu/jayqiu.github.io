@@ -1,88 +1,171 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <title></title>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no;" name="viewport"/>
-    <script>
-        // 检查是否安装app
-        function openApp(e) {
-            var u = window.navigator.userAgent;
-            var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //android终端或者uc浏览器
-            var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
-            if (isAndroid) {
-                android();
-            }
-            if (isiOS) {
-                ios();
-            }
-        }
-        function android() {
-            var _clickTime = new Date().getTime();
-            //window.location.href = 'https://jayqiu.github.io/app/upal';
-            window.location.href = 'https://www.dev.jagat.io/app/upal';
-            //window.location.href = 'utown://io.utown/space';
-            /***打开app的协议，有安卓同事提供***/
-            //启动间隔20ms运行的定时器，并检测累计消耗时间是否超过3000ms，超过则结束
-            var _count = 0, intHandle;
-            intHandle = setInterval(function () {
-                _count++;
-                var elsTime = new Date().getTime() - _clickTime;
-                if (_count >= 100 || elsTime > 3000) {
-                    clearInterval(intHandle);
-                    //检查app是否打开
-                    if (document.hidden || document.webkitHidden) {
-                        // 打开了
-                        window.close();
-                    } else {
-                        // 没打开
-                        alert('Place download App')
-                        window.location.href = "";//下载链接
-                    }
-                }
-            }, 20);
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Open the App via deep link.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
 
-        }
+  <title>Open App — JayQiu</title>
 
-        function ios() {
-            var _clickTime = +(new Date());
-            var ifr = document.createElement("iframe");
-            ifr.src = "humanage://com.humanage/openwith?name=zhangsan&age=26";
-            /***打开app的协议，有ios同事提供***/
-            ifr.style.display = "none";
-            document.body.appendChild(ifr);
-            //启动间隔20ms运行的定时器，并检测累计消耗时间是否超过3000ms，超过则结束
-            var _count = 0, intHandle;
-            intHandle = setInterval(function () {
-                _count++;
-                var elsTime = +(new Date()) - _clickTime;
-                console.log(_count, elsTime, +(new Date()), _clickTime)
-                if (_count >= 100 || elsTime > 3000) {
-                    clearInterval(intHandle);
-                    document.body.removeChild(ifr);
-                    //检查app是否打开
-                    if (document.hidden || document.webkitHidden) {
-                        // 打开了
-                        window.close();
-                    } else {
-                        alert('Place download App')
-                        window.location.href = "https://itunes.apple.com/cn/app/id477927812";//下载链接
-                    }
-                }
-            }, 20);
-        }
-
-        var objbtn = document.getElementById('btn');
-        objbtn.onclick = function () {
-            openApp()
-        }
-
-    </script>
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <style>
+    .launch-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background:
+        radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 50%),
+        radial-gradient(circle at 80% 90%, color-mix(in srgb, #7c3aed 12%, transparent), transparent 50%),
+        var(--bg);
+    }
+    .launch-card {
+      width: 100%;
+      max-width: 28rem;
+      padding: 2.5rem 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .launch-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .status {
+      display: none;
+      margin-top: 1rem;
+      padding: .75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+    .status.show { display: block; }
+    .status.info  { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .status.warn  { background: color-mix(in srgb, var(--warning) 12%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent); }
+  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-<div class="btn_line">
-    <input type="submit" class="bottom_btn" onclick="android()" value="Start agora">
-</div>
 
+  <div class="launch-wrap">
+    <div class="launch-card">
+      <div class="launch-logo" aria-hidden="true">JQ</div>
+      <h1 style="font-size:1.5rem;margin-bottom:.5rem">在 App 中打开</h1>
+      <p class="text-soft" style="margin-bottom:1.75rem;font-size:.9375rem">
+        点击下方按钮唤起原生应用。如未安装，会自动跳转到下载页面。
+      </p>
+
+      <button id="open-btn" type="button" class="btn btn-primary btn-lg" style="width:100%">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+        启动 App
+      </button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <a class="btn btn-ghost btn-sm" href="index.html" style="margin-top:1.5rem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        返回首页
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('open-btn');
+      var statusEl = document.getElementById('status');
+
+      function showStatus(msg, type) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status show ' + (type || 'info');
+      }
+
+      function isAndroid() {
+        var ua = navigator.userAgent || '';
+        return /Android|Linux/i.test(ua);
+      }
+      function isIOS() {
+        var ua = navigator.userAgent || '';
+        return /\(i[^;]+;( U;)? CPU.+Mac OS X/.test(ua);
+      }
+
+      function tryAndroid() {
+        showStatus('正在尝试唤起 Android App…', 'info');
+        var clickTime = Date.now();
+        window.location.href = 'https://www.dev.jagat.io/app/upal';
+        var count = 0;
+        var timer = setInterval(function () {
+          count++;
+          var elapsed = Date.now() - clickTime;
+          if (count >= 100 || elapsed > 3000) {
+            clearInterval(timer);
+            if (document.hidden || document.webkitHidden) {
+              window.close();
+            } else {
+              showStatus('未检测到 App，请先安装。', 'warn');
+            }
+          }
+        }, 20);
+      }
+
+      function tryIOS() {
+        showStatus('正在尝试唤起 iOS App…', 'info');
+        var clickTime = Date.now();
+        var ifr = document.createElement('iframe');
+        ifr.src = 'humanage://com.humanage/openwith?name=zhangsan&age=26';
+        ifr.style.display = 'none';
+        document.body.appendChild(ifr);
+        var count = 0;
+        var timer = setInterval(function () {
+          count++;
+          var elapsed = Date.now() - clickTime;
+          if (count >= 100 || elapsed > 3000) {
+            clearInterval(timer);
+            if (ifr.parentNode) ifr.parentNode.removeChild(ifr);
+            if (document.hidden || document.webkitHidden) {
+              window.close();
+            } else {
+              showStatus('未检测到 App，即将跳转到 App Store…', 'warn');
+              setTimeout(function () {
+                window.location.href = 'https://itunes.apple.com/cn/app/id477927812';
+              }, 800);
+            }
+          }
+        }, 20);
+      }
+
+      btn.addEventListener('click', function () {
+        if (isIOS()) {
+          tryIOS();
+        } else {
+          tryAndroid();
+        }
+      });
+    })();
+  </script>
 </body>
-</html>　
+</html>
