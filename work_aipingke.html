@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="爱乒客 —— 乒乓球爱好者的垂直社区 App，连接全国球友与俱乐部。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/user.png" type="image/png">
+
+  <title>爱乒客 · Work — JayQiu</title>
+
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">跳到主要内容</a>
+
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <div class="reveal">
+          <a href="work.html" class="btn btn-ghost btn-sm" style="margin-bottom:1.25rem;padding-left:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回作品集
+          </a>
+          <div class="row gap-2" style="margin-bottom:1rem">
+            <span class="badge">体育社区</span>
+            <span class="chip">乒乓球</span>
+            <span class="chip">移动端</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom:.5rem">爱乒客</h1>
+          <p class="page-subtitle" style="margin:0">乒乓球爱好者的垂直社区 App，连接全国球友与俱乐部。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Content -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="detail">
+
+          <div class="reveal">
+            <img class="detail-cover" src="assets/img/aipingke/aipingke_icon.png" alt="爱乒客 主视觉" style="width: 200px;">
+
+            <h2 class="section-title" style="font-size:1.5rem">项目简介</h2>
+            <p>
+              爱乒客官方版是一款专门推送兵乓球相关信息的平台，在平台上面每日都会推送相关的乒乓球信息，而且还有许多的乒乓球的教学，用户可以学习一些乒乓球的技巧。而且上面还会显示乒乓球的一些大赛事推送，还能看到比赛，十分的好用。
+            </p>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">主要功能</h3>
+            <ul style="color:var(--text-soft);line-height:2;padding-left:1.25rem">
+              <li><strong>学球</strong>：精细分类的乒乓球教学视频，轻松学习各项技术</li>
+              <li><strong>直播</strong>：赛事直播提醒与在线观看</li>
+              <li><strong>打球</strong>：全国上千家乒乓球俱乐部等你来报名参与打球活动</li>
+              <li><strong>论坛</strong>：与乒乓球爱好者一起交流沟通</li>
+              <li><strong>看球</strong>：爱乒客乒乓球网</li>
+              <li><strong>赛事</strong>：新赛事介绍与视频</li>
+              <li><strong>新闻</strong>：新乒乓球赛事、球星、教学的新闻文章</li>
+            </ul>
+
+            <h3 style="font-size:1.125rem;margin-top:2rem">项目截图</h3>
+            <div class="detail-gallery">
+              <img src="assets/img/aipingke/aipingke_01.jpg" alt="爱乒客 截图 1" loading="lazy">
+              <img src="assets/img/aipingke/aipingke_02.jpg" alt="爱乒客 截图 2" loading="lazy">
+              <img src="assets/img/aipingke/aipingke_03.jpg" alt="爱乒客 截图 3" loading="lazy">
+              <img src="assets/img/aipingke/aipingke_04.jpg" alt="爱乒客 截图 4" loading="lazy">
+            </div>
+          </div>
+
+          <aside class="reveal">
+            <div class="info-card">
+              <h3 style="margin:0;font-size:1.125rem">项目信息</h3>
+              <dl>
+                <dt>客户</dt><dd>爱乒客</dd>
+                <dt>类型</dt><dd>体育社区 App</dd>
+                <dt>平台</dt><dd>Android</dd>
+                <dt>角色</dt><dd>Android 开发</dd>
+                <dt>年份</dt><dd>2021</dd>
+              </dl>
+              <a class="btn btn-primary" href="http://www.2265.com/soft/400852.html" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                下载应用
+              </a>
+              <a class="btn btn-outline" href="contact.html">联系咨询</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_aidiaoke.html">爱钓客</a></li>
+            <li><a href="work_aipingke.html">爱乒客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+            <li><a href="work_maozhua.html">猫爪</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
