@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="电信流流顺 —— 四川电信用户专属流量监控 App。">
+  <meta name="author" content="Jay Qiu">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/img/user.png" type="image/png">
+  <title>电信流流顺 · Work — JayQiu</title>
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jq-theme');
+        var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到主要内容</a>
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html" aria-label="JayQiu 首页">
+        <span class="nav-logo" aria-hidden="true">JQ</span>
+        <span>JayQiu</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../work.html">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="切换主题">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="切换菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-header centered">
+      <div class="container">
+        <div class="reveal">
+          <span class="badge">Project</span>
+          <h1 class="page-title">电信流流顺</h1>
+          <p class="page-subtitle">四川电信用户专属流量监控 App。</p>
+          <div class="project-tags" style="margin-top:1rem">
+            <span class="chip">运营商</span>
+            <span class="chip">流量管理</span>
+            <span class="chip">Android</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="text-align:center;margin-bottom:3rem">
+          <img src="../assets/img/portfolio/index_11.jpg" alt="电信流流顺 项目封面" style="width:100%;max-width:800px;margin:0 auto;border-radius:var(--radius-xl);box-shadow:0 8px 32px rgba(0,0,0,.15);transition:transform .3s ease" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div class="reveal" style="max-width:800px;margin:0 auto">
+          <h2 class="section-title" style="text-align:center">项目简介</h2>
+          <p class="section-desc" style="text-align:center;font-size:1.1rem;line-height:1.8">电信流流顺是四川电信用户专属流量监控App，提供精准查询与流量包订购。</p>
+        </div>
+        <div class="reveal" style="margin-top:4rem">
+          <h2 class="section-title" style="text-align:center">核心功能</h2>
+          <div class="grid grid-2" style="margin-top:2rem;gap:1.5rem">
+            <div class="feature-card" style="padding:1.5rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border);transition:transform .2s ease,box-shadow .2s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+              <div style="width:48px;height:48px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--accent),var(--accent-hover));display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 style="margin:0 0 .5rem;font-size:1.1rem">流量查询</h3>
+              <p style="margin:0;color:var(--text-secondary);line-height:1.6">提供精准的流量使用情况查询。</p>
+            </div>
+            <div class="feature-card" style="padding:1.5rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border);transition:transform .2s ease,box-shadow .2s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+              <div style="width:48px;height:48px;border-radius:var(--radius-md);background:linear-gradient(135deg,#4caf50,#81c784);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <h3 style="margin:0 0 .5rem;font-size:1.1rem">流量包订购</h3>
+              <p style="margin:0;color:var(--text-secondary);line-height:1.6">方便快捷地订购流量包服务。</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:5rem">
+          <h2 class="section-title" style="text-align:center">项目截图</h2>
+          <div style="margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem">
+            <img src="../assets/img/portfolio/index_03.jpg" alt="电信流流顺 截图 1" style="width:calc(25% - 0.75rem);min-width:150px;border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.1);transition:transform .3s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            <img src="../assets/img/portfolio/index_05.jpg" alt="电信流流顺 截图 2" style="width:calc(25% - 0.75rem);min-width:150px;border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.1);transition:transform .3s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            <img src="../assets/img/portfolio/index_07.jpg" alt="电信流流顺 截图 3" style="width:calc(25% - 0.75rem);min-width:150px;border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.1);transition:transform .3s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            <img src="../assets/img/portfolio/index_09.jpg" alt="电信流流顺 截图 4" style="width:calc(25% - 0.75rem);min-width:150px;border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.1);transition:transform .3s ease" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:5rem">
+          <h2 class="section-title" style="text-align:center">项目信息</h2>
+          <div style="margin-top:2rem;max-width:600px;margin-left:auto;margin-right:auto">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+              <div style="padding:1.25rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border)">
+                <span style="display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:.5rem">客户</span>
+                <span style="font-weight:600;color:var(--text-primary)">四川电信</span>
+              </div>
+              <div style="padding:1.25rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border)">
+                <span style="display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:.5rem">类型</span>
+                <span style="font-weight:600;color:var(--text-primary)">运营商应用</span>
+              </div>
+              <div style="padding:1.25rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border)">
+                <span style="display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:.5rem">平台</span>
+                <span style="font-weight:600;color:var(--text-primary)">Android</span>
+              </div>
+              <div style="padding:1.25rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border)">
+                <span style="display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:.5rem">角色</span>
+                <span style="font-weight:600;color:var(--text-primary)">Android 开发</span>
+              </div>
+              <div style="padding:1.25rem;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border)">
+                <span style="display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:.5rem">年份</span>
+                <span style="font-weight:600;color:var(--text-primary)">2014</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:5rem;text-align:center;padding-bottom:2rem">
+          <a class="btn btn-primary" href="../contact.html" style="padding:.875rem 2rem;font-size:1rem;border-radius:var(--radius-lg);display:inline-flex;align-items:center;gap:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            联系咨询
+          </a>
+          <a class="btn btn-outline" href="../work.html" style="margin-left:1rem;padding:.875rem 2rem;font-size:1rem;border-radius:var(--radius-lg);display:inline-flex;align-items:center;gap:.5rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回作品集
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="nav-brand" href="../index.html" style="margin-bottom:1rem">
+            <span class="nav-logo" aria-hidden="true">JQ</span>
+            <span>JayQiu</span>
+          </a>
+          <p>Android 工程师 · 关注移动端架构、性能与体验设计。</p>
+          <div class="footer-social">
+            <a class="social-btn" href="https://github.com/jayqiu" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.7 1 .1-.9.5-1.4.9-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.6-1.5.1-3.2 0 0 1.1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.3-1.5 3.4-1.2 3.4-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:840845087@qq.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="../blog.html" aria-label="Blog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Projects</h4>
+          <ul class="footer-list">
+            <li><a href="work01.html">电信流流顺</a></li>
+            <li><a href="work_ayedu.html">昂阳宝</a></li>
+            <li><a href="work_aiyuke.html">爱羽客</a></li>
+            <li><a href="work_aidiaoke.html">爱钓客</a></li>
+            <li><a href="work_aipingke.html">爱乒客</a></li>
+            <li><a href="work_imsdk.html">IMSDK</a></li>
+            <li><a href="work_maozhua.html">猫爪</a></li>
+            <li><a href="work_utown.html">UTown</a></li>
+            <li><a href="work_jagat.html">Jagat</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:840845087@qq.com">840845087@qq.com</a></li>
+            <li><span class="text-soft">WeChat: jay__qiu</span></li>
+            <li><span class="text-soft">QQ: 840845087</span></li>
+            <li><span class="text-soft">中国 · 成都</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> Jay Qiu. All rights reserved.</span>
+        <span>Built with care · Made in Chengdu</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
