@@ -107,6 +107,143 @@ fun PageIndicator(
 - 使用`animateColorAsState`实现颜色过渡
 - 采用弹簧动画效果，使指示器变化更自然
 
+## 完整源码
+
+### BannerView 组件
+
+```kotlin
+/**
+ * Banner轮播视图组件
+ * @param modifier 修饰符
+ * @param items 数据列表
+ * @param aspectRatio 宽高比，默认16:9
+ * @param autoScroll 是否自动轮播
+ * @param isShowIndicator 是否显示指示器
+ * @param isLoop 是否无限循环
+ * @param intervalMillis 轮播间隔时间（毫秒）
+ * @param indicatorSpacing 指示器间距
+ * @param indicatorSize 指示器大小
+ * @param bannerPage 单个页面内容渲染
+ */
+@Composable
+fun BannerView(
+    modifier: Modifier = Modifier,
+    items: List<Any>,
+    aspectRatio: Float = 16f / 9f,
+    autoScroll: Boolean = true,
+    isShowIndicator: Boolean = true,
+    isLoop: Boolean = true,
+    intervalMillis: Long = 2000L,
+    indicatorSpacing: Dp = 4.dp,
+    indicatorSize: Dp = 4.dp,
+    bannerPage: @Composable (item: Any) -> Unit,
+) {
+    val realCount = items.size
+
+    val startPage = remember(realCount) {
+        if (isLoop) {
+            val mid = Int.MAX_VALUE / 2
+            mid - (mid % realCount)
+        } else {
+            0
+        }
+    }
+    val pagerState = rememberPagerState(
+        initialPage = startPage,
+        pageCount = { if (isLoop) Int.MAX_VALUE else realCount }
+    )
+
+    val flingBehavior = PagerDefaults.flingBehavior(state = pagerState)
+
+    LaunchedEffect(autoScroll, realCount) {
+        if (!autoScroll || realCount <= 1) return@LaunchedEffect
+        while (true) {
+            delay(intervalMillis)
+            if (pagerState.isScrollInProgress) {
+                yield()
+                continue
+            }
+            pagerState.animateScrollToPage(
+                page = pagerState.currentPage + 1,
+                animationSpec = tween(durationMillis = 450)
+            )
+        }
+    }
+
+    HorizontalPager(
+        state = pagerState,
+        flingBehavior = flingBehavior,
+        pageSpacing = 0.dp
+    ) { page ->
+        val item = items[page % realCount]
+        bannerPage(item)
+    }
+    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+        if (isShowIndicator) {
+            PageIndicator(
+                current = pagerState.currentPage % realCount,
+                total = realCount,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 8.dp),
+                dotSize = indicatorSize,
+                spacing = indicatorSpacing
+            )
+        }
+    }
+}
+```
+
+### PageIndicator 组件
+
+```kotlin
+@Composable
+fun PageIndicator(
+    current: Int,
+    total: Int,
+    modifier: Modifier = Modifier,
+    dotSize: Dp = 4.dp,
+    activeWidth: Dp = 16.dp,
+    spacing: Dp = 4.dp,
+    activeColor: Color = Color.Black,
+    inactiveColor: Color = Color.Black.copy(alpha = 0.35f),
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        repeat(total) { index ->
+            val isActive = index == current
+
+            val animatedWidth by animateDpAsState(
+                targetValue = if (isActive) activeWidth else dotSize,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessLow
+                ),
+                label = "indicator-width"
+            )
+
+            val animatedColor by animateColorAsState(
+                targetValue = if (isActive) activeColor else inactiveColor,
+                animationSpec = tween(durationMillis = 300),
+                label = "indicator-color"
+            )
+
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = spacing / 2)
+                    .height(dotSize)
+                    .width(animatedWidth)
+                    .clip(RoundedCornerShape(percent = 50))
+                    .background(animatedColor)
+            )
+        }
+    }
+}
+```
+
 ## 使用方法
 
 ### 基本用法
