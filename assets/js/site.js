@@ -49,6 +49,8 @@
 
   /* ----- 4. Reveal-on-scroll animations ----- */
   if ('IntersectionObserver' in window) {
+    // threshold 必须为 0：超高容器（如博客列表网格）的任意百分比阈值
+    // 都可能落在首屏之外，导致页面加载后内容一直隐藏，直到滚动。
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -56,7 +58,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   } else {
